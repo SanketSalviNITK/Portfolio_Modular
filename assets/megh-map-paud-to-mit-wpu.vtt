@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00.350 --> 00:01.035
+Megh Map.
+
+00:01.035 --> 00:03.473
+Rainwater harvesting, explained:
+
+00:03.473 --> 00:06.521
+from Paud to MIT World Peace University.
+
+00:07.521 --> 00:13.206
+Megh Map is an explainable rainwater harvesting platform for India.
+
+00:13.206 --> 00:18.637
+It loads the Survey of India boundary and 2,253 taluka outlines.
+
+00:20.554 --> 00:23.514
+Every taluka is coloured by its normal rainfall.
+
+00:25.554 --> 00:30.578
+Let's start at Paud, in the Western Ghats, west of Pune.
+
+00:30.578 --> 00:34.167
+Normal rainfall here is 2,780 mm a year.
+
+00:34.167 --> 00:40.267
+A 100 m² roof can harvest about 2.36 lakh litres, around 39 tankers.
+
+00:40.267 --> 00:47.086
+Groundwater is safe, so the advice is a covered sump with overflow recharge.
+
+00:48.521 --> 00:56.101
+Now follow Paud Road east into Pune city, to MIT World Peace University in Kothrud.
+
+00:56.101 --> 01:01.307
+Same road, but only 760 mm of rain, about 3.5 times less.
+
+01:01.307 --> 01:06.513
+Groundwater here is semi-critical, so the advice changes:
+
+01:06.513 --> 01:08.340
+store, and recharge.
+
+01:09.387 --> 01:20.681
+Let's design for an illustrative 2,000 m² academic block, with 800 m² of paving and 200 people using water for flushing and cleaning.
+
+01:20.681 --> 01:29.258
+The site can harvest about 16 lakh litres a year, and a 40,000 L tank meets about 36% of that demand.
+
+01:30.154 --> 01:43.331
+The bylaw check confirms that rainwater harvesting is mandatory under Maharashtra's UDCPR 2020, and that a working system earns a 5% property tax rebate from the Pune Municipal Corporation.
+
+01:44.487 --> 01:45.955
+And it is explainable.
+
+01:45.955 --> 01:53.828
+Every result opens up to show its formula, its inputs and its source, so engineers and auditors can check the numbers.
+
+01:54.754 --> 02:00.028
+The 3D digital twin plays a full year of Pune rain on one 400 m² wing.
+
+02:00.028 --> 02:05.604
+The sump fills through the monsoon, and the overflow recharges the ground.
+
+02:17.987 --> 02:23.745
+After installation, a low-cost ESP32 sensor reports the tank level.
+
+02:23.745 --> 02:26.236
+Here, during a monsoon burst.
+
+02:29.187 --> 02:33.912
+And it speaks 22 Indian languages, including Marathi, for Pune.
+
+02:38.787 --> 02:39.564
+Megh Map.
+
+02:39.564 --> 02:44.484
+From Paud to MIT-WPU, rainwater harvesting you can check.
+
+02:44.484 --> 02:49.318
+For site studies and campus audits, visit onlysanket.in.
