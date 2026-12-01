@@ -184,6 +184,14 @@
       </section>`;
   }
 
+  // A card's optional video { src, poster, captions, title }: inline player with switchable captions.
+  const videoFig = (v, fallback) => v ? `<figure class="ws-video">
+            <video controls playsinline preload="none" poster="${esc(v.poster || "")}" src="${esc(v.src)}" aria-label="${esc(v.title || fallback)}">${v.captions ? `
+              <track kind="captions" srclang="en" label="English" src="${esc(v.captions)}">` : ""}
+            </video>
+            ${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ""}
+          </figure>` : "";
+
   function consulting(d){
     const mail = `mailto:${esc(d.email)}?subject=${encodeURIComponent("Consultation request")}`;
     return `
@@ -207,12 +215,7 @@
         <article class="card">
           <div class="meta"><span class="pill gold">${esc(w.tag)}</span></div>
           <h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p>
-          ${w.video ? `<figure class="ws-video">
-            <video controls playsinline preload="none" poster="${esc(w.video.poster || "")}" src="${esc(w.video.src)}" aria-label="${esc(w.video.title || w.title)}">${w.video.captions ? `
-              <track kind="captions" srclang="en" label="English" src="${esc(w.video.captions)}">` : ""}
-            </video>
-            ${w.video.title ? `<figcaption>${esc(w.video.title)}</figcaption>` : ""}
-          </figure>` : ""}
+          ${videoFig(w.video, w.title)}
           ${w.link || w.example ? `<div class="go-row">
             ${w.link ? `<a class="go" href="${esc(w.link)}" target="_blank" rel="noopener">OPEN THE WORKSHOP ↗</a>` : ""}
             ${w.example ? `<a class="go" href="${esc(w.example.href)}" target="_blank" rel="noopener">${esc(w.example.label || "SEE AN EXAMPLE")} ↗</a>` : ""}
@@ -225,6 +228,7 @@
         <article class="card">
           <div class="meta"><span class="pill gold">${esc(c.tag)}</span></div>
           <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
+          ${videoFig(c.video, c.title)}
           ${c.link ? `<a class="go" href="${esc(c.link)}" target="_blank" rel="noopener">SEE IT LIVE ↗</a>` : ""}
         </article>`).join("")}
       </div>
