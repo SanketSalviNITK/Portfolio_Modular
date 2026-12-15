@@ -68,7 +68,12 @@
       "tag": "Workshop · Lucknow",
       "date": "Dec 2026",
       "desc": "MIT-WPU school outreach across four Lucknow schools: \"AI-Integrated Emerging Careers & Future Jobs\" for Class XI–XII students, and a hands-on teacher training \"Empowering Teachers with AI Tools for Their Uses in School\". Animated offline decks with house-team quizzes, a career-match tool, a 2-year plan activity sheet, a 24-prompt teacher library, and Google Forms quizzes that issue certificates automatically.",
-      "link": "https://sanketsalvinitk.github.io/Lucknow_Teachers_and_Students_Training/"
+      "link": "https://sanketsalvinitk.github.io/Lucknow_Teachers_and_Students_Training/",
+      "video": {
+        "src": "assets/lucknow-ai-careers-opener.mp4",
+        "poster": "assets/lucknow-ai-careers-opener.jpg",
+        "title": "The animated opener that started the students' session: what AI can already do, ten careers that barely existed a generation ago, and the jobs outlook to 2030 (74 s)."
+      }
     }
   ],
   "cases": [
@@ -76,7 +81,12 @@
       "title": "Student Hub",
       "tag": "EdTech platform",
       "desc": "A learning platform for Data Structures in C: syllabus-aligned notes, 47 interactive animations, quizzes, explainer videos and an autograder that runs student code in a sandbox, with a teacher dashboard.",
-      "link": "https://students.onlysanket.in"
+      "link": "https://students.onlysanket.in",
+      "video": {
+        "src": "https://students.onlysanket.in/videos/quick-sort-480.mp4",
+        "poster": "https://students.onlysanket.in/videos/quick-sort.jpg",
+        "title": "One of Student Hub's narrated explainers: quick sort's partition step by step, with the C code highlighted line by line (3 min, captions on screen)."
+      }
     },
     {
       "title": "Li-Fi secured Wi-Fi access for on-campus exams",

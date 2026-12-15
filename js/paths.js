@@ -132,12 +132,22 @@
         <div class="nc-venue">${esc(x.venue)}${x.indexed ? ` · ${esc(x.indexed)}` : ""}</div>
         ${hl && x.summary ? `<p class="nc-sum">${esc(x.summary)}</p>` : ""}
         ${people ? `<div class="nc-by">${esc(people)}</div>` : ""}
-        ${v ? `<button type="button" class="nc-watch" data-yt="${esc(v.youtube)}" data-title="${esc(x.title)}">▶ WATCH${v.length ? ` · ${esc(v.length)}` : ""}</button>` : ""}
+        ${v ? (v.thumb ? ytThumb(v.youtube, v.thumb, x.title, v.length)
+          : `<button type="button" class="nc-watch" data-yt="${esc(v.youtube)}" data-title="${esc(x.title)}">▶ WATCH${v.length ? ` · ${esc(v.length)}` : ""}</button>`) : ""}
         <div class="nc-foot"><span class="nc-tags">${topics.map((t) => `<span>${esc(t)}</span>`).join("")}</span>${x.link ? `<span class="nc-open">OPEN ↗</span>` : ""}</div>
       </article>`;
     };
     return d.featured.map((f) => card(f, true)).join("") + P.items.map((x) => card(x, false)).join("");
   }
+
+  // a clickable thumbnail that opens a YouTube explainer in the #yt dialog (it carries .nc-watch, so the Videos filter and the dialog find it)
+  const ytThumb = (id, src, title, length) => `<button type="button" class="nc-watch nc-thumb" data-yt="${esc(id)}" data-title="${esc(title)}" aria-label="Watch the explainer video: ${esc(title)}">
+          <img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="960" height="540"><span>▶ WATCH${length ? ` · ${esc(length)}` : ""}</span></button>`;
+
+  // a project's optional thumb { src, alt, youtube, length }: plays a YouTube explainer, else opens the project link
+  const projThumb = (t, p) => !t ? "" : t.youtube ? ytThumb(t.youtube, t.src, p.title, t.length)
+    : p.link ? `<a class="proj-thumb" href="${esc(p.link)}" target="_blank" rel="noopener"><img src="${esc(t.src)}" alt="${esc(t.alt || "")}" loading="lazy" decoding="async" width="960" height="540"></a>`
+    : `<div class="proj-thumb"><img src="${esc(t.src)}" alt="${esc(t.alt || "")}" loading="lazy" decoding="async" width="960" height="540"></div>`;
 
   // ongoing projects, each with who is wanted; hidden until data/research.json lists some
   function active(d){
@@ -149,6 +159,7 @@
           <div class="meta"><span>${esc(p.domain)}</span>${p.status ? `<span class="pill ok">${esc(p.status)}</span>` : ""}</div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.summary)}</p>
+          ${projThumb(p.thumb, p)}
           ${p.seeking ? `<div class="proof">Looking for: ${esc(p.seeking)}</div>` : ""}
           <div class="go-row">${p.link ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">VIEW PROJECT ↗</a>` : ""}
             <a class="go" href="#tab=join" data-project="${esc(p.title)}">I'M INTERESTED ›</a></div>
