@@ -195,7 +195,7 @@
       </section>`;
   }
 
-  // A card's optional video { src, poster, captions, title }: inline player with switchable captions.
+  // A card's optional video { src, poster, captions, title } (or a list of them): inline player with switchable captions.
   const videoFig = (v, fallback) => v ? `<figure class="ws-video">
             <video controls playsinline preload="none" poster="${esc(v.poster || "")}" src="${esc(v.src)}" aria-label="${esc(v.title || fallback)}">${v.captions ? `
               <track kind="captions" srclang="en" label="English" src="${esc(v.captions)}">` : ""}
@@ -226,7 +226,7 @@
         <article class="card">
           <div class="meta"><span class="pill gold">${esc(w.tag)}</span></div>
           <h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p>
-          ${videoFig(w.video, w.title)}
+          ${[].concat(w.video || []).map((v) => videoFig(v, w.title)).join("")}
           ${w.link || w.example ? `<div class="go-row">
             ${w.link ? `<a class="go" href="${esc(w.link)}" target="_blank" rel="noopener">OPEN THE WORKSHOP ↗</a>` : ""}
             ${w.example ? `<a class="go" href="${esc(w.example.href)}" target="_blank" rel="noopener">${esc(w.example.label || "SEE AN EXAMPLE")} ↗</a>` : ""}
@@ -239,7 +239,7 @@
         <article class="card">
           <div class="meta"><span class="pill gold">${esc(c.tag)}</span></div>
           <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
-          ${videoFig(c.video, c.title)}
+          ${[].concat(c.video || []).map((v) => videoFig(v, c.title)).join("")}
           ${c.link ? `<a class="go" href="${esc(c.link)}" target="_blank" rel="noopener">SEE IT LIVE ↗</a>` : ""}
         </article>`).join("")}
       </div>

@@ -1,5 +1,5 @@
 {
-  "_help": "Content of consulting.html. Edit freely: the page reads this file on load. services: what you offer, each with proof. cases: past work you are happy to show. bookingUrl: a Calendly / Cal.com link; when empty, the page offers email only. cases and workshops can carry an optional video { src, poster, captions, title }. workshops: past and upcoming workshops, each with a link to its own interactive platform and an optional video { src, poster, captions, title } shown on the card and an optional example { label, href } link.",
+  "_help": "Content of consulting.html. Edit freely: the page reads this file on load. services: what you offer, each with proof. cases: past work you are happy to show. bookingUrl: a Calendly / Cal.com link; when empty, the page offers email only. cases and workshops can carry an optional video { src, poster, captions, title }, or a list of them. workshops: past and upcoming workshops, each with a link to its own interactive platform and an optional video { src, poster, captions, title } shown on the card and an optional example { label, href } link.",
   "intro": "Over a decade of building software and hardware systems, as a freelance consultant and as a researcher. I help colleges, start-ups and companies turn an idea in IoT, AI or education technology into a working system, and train the teams who will run it.",
   "services": [
     {
@@ -67,13 +67,17 @@
       "title": "AI Careers & AI Tools for Teachers · Lucknow Schools 2026",
       "tag": "Workshop · Lucknow",
       "date": "Dec 2026",
-      "desc": "MIT-WPU school outreach across four Lucknow schools: \"AI-Integrated Emerging Careers & Future Jobs\" for Class XI–XII students, and a hands-on teacher training \"Empowering Teachers with AI Tools for Their Uses in School\". Animated offline decks with house-team quizzes, a career-match tool, a 2-year plan activity sheet, a 24-prompt teacher library, and Google Forms quizzes that issue certificates automatically.",
+      "desc": "MIT-WPU school outreach across four Lucknow schools: \"AI-Integrated Emerging Careers & Future Jobs\" for Class XI–XII students, and a hands-on teacher training \"Empowering Teachers with AI Tools for Their Uses in School\", and a teacher session on aggression management in school. Animated offline decks with house-team quizzes, a career-match tool, a 2-year plan activity sheet, a 24-prompt teacher library, and Google Forms quizzes that issue certificates automatically.",
       "link": "https://sanketsalvinitk.github.io/Lucknow_Teachers_and_Students_Training/",
-      "video": {
+      "video": [{
         "src": "assets/lucknow-ai-careers-opener.mp4",
         "poster": "assets/lucknow-ai-careers-opener.jpg",
         "title": "The animated opener that started the students' session: what AI can already do, ten careers that barely existed a generation ago, and the jobs outlook to 2030 (74 s)."
-      }
+      }, {
+        "src": "assets/lucknow-aggression-management-opener.mp4",
+        "poster": "assets/lucknow-aggression-management-opener.jpg",
+        "title": "The animated opener for the teachers' session \"Aggression Management in School\" at St. Mary's School, Gomti Nagar: why a child lashes out, the calm classroom, and how to de-escalate and repair (62 s)."
+      }]
     }
   ],
   "cases": [
