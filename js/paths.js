@@ -194,7 +194,7 @@
           <p>${esc(p.summary)}</p>
           ${projThumb(p.thumb, p)}
           ${p.seeking ? `<div class="proof">Looking for: ${esc(p.seeking)}</div>` : ""}
-          <div class="go-row">${starBtn(repoOf(p))}${p.link ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">VIEW PROJECT ↗</a>` : ""}
+          <div class="go-row">${starBtn(repoOf(p))}${p.link ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || "VIEW PROJECT")} ↗</a>` : ""}
             <a class="go" href="#tab=join" data-project="${esc(p.title)}">I'M INTERESTED ›</a></div>
         </article>`).join("")}
       </div>`;

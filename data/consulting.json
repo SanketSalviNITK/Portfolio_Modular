@@ -96,7 +96,8 @@
       "title": "FIT-ARCADE: webcam exergame & 16-bit arcade deck",
       "tag": "Exergame · Live",
       "desc": "Turns a webcam into a full-body game controller: jump, squat, punch, guard and lean to play 9 arcade games, with real-time pose tracking (MediaPipe) and live webcam heart rate (rPPG). Adds a voiced 9-chapter story mode, a 21-day habit protocol and guided HIIT circuits, and plays on keyboard too. All video and heart-rate processing stays in the browser.",
-      "link": "https://fitarcade.onlysanket.in"
+      "link": "https://fitarcade.onlysanket.in",
+      "repo": "Fit_Arcade"
     },
     {
       "title": "Li-Fi secured Wi-Fi access for on-campus exams",
