@@ -1,6 +1,132 @@
 {
-  "_help": "Written by tools/github_stats.py (GitHub Action .github/workflows/github-stats.yml, daily). Do not edit by hand.",
   "owner": "SanketSalviNITK",
-  "updated": "",
-  "repos": {}
+  "updated": "2026-12-20T06:48Z",
+  "repos": {
+    "2DLEDPatternToCameraCommunication": {
+      "stars": 3,
+      "forks": 1,
+      "language": "MATLAB",
+      "description": "This project shows non RF based communication using 2D LED matrix and Camera.",
+      "pushed": "2022-12-27"
+    },
+    "AI-School-Leaders-Lucknow-2026": {
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "description": "",
+      "pushed": "2026-11-22"
+    },
+    "Appscript_Attendance_System": {
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "description": "",
+      "pushed": "2026-07-13"
+    },
+    "Augmented-Reality-Planetary-Experience": {
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "description": "",
+      "pushed": "2026-04-26"
+    },
+    "Augmented-Reality-Treasure-Hunt": {
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "description": "",
+      "pushed": "2026-09-24"
+    },
+    "Beacon_ARIA": {
+      "stars": 0,
+      "forks": 0,
+      "language": "C++",
+      "description": "",
+      "pushed": "2026-05-17"
+    },
+    "Blender_MCP_Experiment": {
+      "stars": 1,
+      "forks": 0,
+      "language": "Python",
+      "description": "",
+      "pushed": "2026-06-09"
+    },
+    "Embodied_AI_NaoRobot": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "description": "",
+      "pushed": "2026-07-22"
+    },
+    "Fit_Arcade": {
+      "stars": 1,
+      "forks": 0,
+      "language": "JavaScript",
+      "description": "",
+      "pushed": "2026-12-20"
+    },
+    "Gamified_Web_Devlopement_Workshop_GenAI": {
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "description": "",
+      "pushed": "2026-11-28"
+    },
+    "Hololens_2_Augmented_Treasure_Hunt": {
+      "stars": 0,
+      "forks": 0,
+      "language": "C#",
+      "description": "",
+      "pushed": "2026-05-28"
+    },
+    "IoT_Workshop": {
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "description": "",
+      "pushed": "2026-05-18"
+    },
+    "LastBeacon_IoT_Platform": {
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "description": "Replication package for \"The Last Beacon\" IoT Workshop Platform — MDPI Electronics submission",
+      "pushed": "2026-12-02"
+    },
+    "Lucknow_Teachers_and_Students_Training": {
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "description": "",
+      "pushed": "2026-12-11"
+    },
+    "occ-sim-benchmark": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "description": "Open, physics-grounded simulation benchmark of LED-matrix optical camera communication (OCC) schemes",
+      "pushed": "2026-11-17"
+    },
+    "QuestAR-Workshop": {
+      "stars": 8,
+      "forks": 0,
+      "language": "HTML",
+      "description": "",
+      "pushed": "2026-05-09"
+    },
+    "RainWaterHarvesting2.0": {
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "description": "Varsha — 3D interactive rainwater harvesting platform and marketplace for India",
+      "pushed": "2026-12-01"
+    },
+    "SBSFormatVRExperience": {
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "description": "",
+      "pushed": "2026-04-27"
+    }
+  }
 }
