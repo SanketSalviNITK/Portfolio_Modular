@@ -241,6 +241,7 @@ a.proj-thumb:hover img,a.proj-thumb:focus-visible img{transform:scale(1.03);}
 .star:hover,.star:focus-visible{background:var(--s);color:var(--ink);outline:none;box-shadow:0 0 16px color-mix(in srgb,var(--s) 45%,transparent);}
 .star:hover b,.star:focus-visible b{color:var(--ink);border-left-color:color-mix(in srgb,var(--ink) 35%,transparent);}
 .card .go-row{align-items:center;}
+.card.linked .star{position:relative;z-index:1;}   /* stays clickable above a linked card's whole-card link */
 .oss-lead{margin:0 0 18px;font-size:14px;} .oss-lead b{color:#ffd45e;font-weight:400;}
 .card.oss h3 a{color:var(--paper);text-decoration:none;} .card.oss h3 a:hover{color:var(--c);text-decoration:underline;}
 .oss-lang:not(:empty){color:var(--paper);border:1px solid rgba(255,255,255,.18);padding:2px 6px;letter-spacing:.06em;text-transform:none;}
