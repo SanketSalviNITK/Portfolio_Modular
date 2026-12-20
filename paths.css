@@ -53,6 +53,12 @@ h2 span{color:var(--dim);letter-spacing:.1em;text-transform:none;font-size:12px;
 .card .proof{font-size:12px;color:var(--c);line-height:1.5;}
 .card .go{margin-top:auto;font-size:12px;letter-spacing:.14em;text-decoration:none;}
 .card .go:hover{text-decoration:underline;}
+/* a card with a link: the whole card opens it (its link's hit area covers the card); videos stay playable on top */
+.card.linked{position:relative;transition:border-color .15s,box-shadow .15s;}
+.card.linked .go::after{content:"";position:absolute;inset:0;}
+.card.linked .ws-video video{position:relative;z-index:1;}
+.card.linked:hover,.card.linked:focus-within{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 22%,transparent);}
+.card.linked:hover .go{text-decoration:underline;}
 .card .go-row{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 22px;}
 .card .go-row .go{margin-top:0;}
 .ws-video{margin:4px 0 0;}
