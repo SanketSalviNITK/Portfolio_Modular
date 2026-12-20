@@ -1,0 +1,40 @@
+# Refreshes data/github-stats.json (the star counts shown on the Research and Consulting pages).
+# Runs once a day, when the list of projects changes, and on demand from the Actions tab.
+name: GitHub star counts
+
+on:
+  schedule:
+    - cron: "43 21 * * *"          # 21:43 UTC = 03:13 IST
+  push:
+    branches: [main]
+    paths: [data/research.json, data/consulting.json, tools/github_stats.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch star counts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/github_stats.py
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- data/github-stats.json && git ls-files --error-unmatch data/github-stats.json >/dev/null 2>&1; then
+            echo "No change."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/github-stats.json
+          git commit -m "Update GitHub star counts"
+          git push

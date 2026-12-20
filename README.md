@@ -62,3 +62,17 @@ renders if `resume-data.json` is ever missing.
 ## Credits
 3D, interaction, audio, and data tooling built collaboratively. All audio is procedurally
 generated (no licensed tracks). © 2026 Dr. Sanket Salvi.
+
+## GitHub stars
+
+Every project card whose link is a `github.com/SanketSalviNITK/...` or `sanketsalvinitk.github.io/...`
+address gets a **★ STAR** button with its star count (Research: Active research cards; Consulting:
+workshop and selected-work cards). The Research page's **Open source** tab lists those repositories plus
+the `openSource` list in `data/research.json`, most-starred first.
+
+- Counts live in `data/github-stats.json`, written by `tools/github_stats.py`.
+- `.github/workflows/github-stats.yml` runs it daily, whenever the research or consulting data changes,
+  and on demand (**Actions ▸ GitHub star counts ▸ Run workflow**). It commits only when a count changes.
+- To add a repo to the Open source tab, add `{ "repo", "title", "area", "desc" }` to `openSource`.
+  To hide a card's Star button, give it `"repo": ""`. List only public repos: a private one opens a
+  GitHub 404 for visitors and gets no count. A count of 0 is not shown, only the button.

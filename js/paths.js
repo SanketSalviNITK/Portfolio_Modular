@@ -12,6 +12,22 @@
   const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 
+  // GitHub stars: a card whose link is github.com/OWNER/<repo> or <owner>.github.io/<repo>/ gets a Star button;
+  // the counts come from data/github-stats.json (tools/github_stats.py, refreshed daily) and fill in after the page shows
+  const OWNER = "SanketSalviNITK";
+  const REPO_RE = [new RegExp(`^https?://github\\.com/${OWNER}/([A-Za-z0-9_.-]+?)(?:\\.git)?(?:[/?#].*)?$`, "i"),
+                   new RegExp(`^https?://${OWNER}\\.github\\.io/([A-Za-z0-9_.-]+)(?:[/?#].*)?$`, "i")];
+  const repoOf = (x) => {                                     // x: a card's data; repo: "" turns the button off
+    const v = "repo" in x ? x.repo : x.link;
+    if (!v) return "";
+    if (!v.includes("/")) return v;
+    for (const rx of REPO_RE) { const m = v.match(rx); if (m) return m[1]; }
+    return "";
+  };
+  const repoUrl = (r) => `https://github.com/${OWNER}/${encodeURIComponent(r)}`;
+  const starBtn = (r) => r ? `<a class="star" href="${repoUrl(r)}" target="_blank" rel="noopener" data-repo="${esc(r)}"
+            aria-label="Star ${esc(r)} on GitHub" title="Open the repository on GitHub and press Star"><i aria-hidden="true">★</i>STAR<b hidden></b></a>` : "";
+
   fetch(`data/${page}.json`, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then(async (d) => {
@@ -21,6 +37,7 @@
       }
       main.innerHTML = page === "research" ? research(d) : consulting(d);
       wire(d);
+      stars();
       if (page !== "research" && location.hash) { try { document.querySelector(location.hash)?.scrollIntoView(); } catch (e) { /* not an id */ } }
       window.PAGE_DATA = d;                                   // research3d.js builds the 3D map from the same data
       document.dispatchEvent(new CustomEvent("page:ready", { detail: d }));
@@ -31,7 +48,7 @@
     });
 
   // ---------- RESEARCH: hero + map, numbers, then one tab at a time ----------
-  const TABS = [["pubs", "Publications"], ["patents", "Patents"], ["join", "Join"]];
+  const TABS = [["pubs", "Publications"], ["patents", "Patents"], ["code", "Open source"], ["join", "Join"]];
   const TYPE = { "Journal": "journal", "Conference": "conf", "Book chapter": "chapter" };
   // a highlighted paper's area -> the topic tags used by the full list, so one topic filter covers both
   const AREA_TOPICS = { "IoT Systems": ["IoT"], "Healthcare IoT": ["Healthcare", "IoT"] };
@@ -39,7 +56,8 @@
   function research(d){
     const status = { Granted: "ok", Published: "", Filed: "" };
     const P = d.publications && d.publications.items ? d.publications : { items: [], counts: {} };
-    const n = { active: (d.activeProjects || []).length, pubs: P.items.length || d.featured.length, patents: d.patents.length };
+    const code = codeList(d);
+    const n = { active: (d.activeProjects || []).length, pubs: P.items.length || d.featured.length, patents: d.patents.length, code: code.length };
     return `
       <section class="hero hero-map">
         <div class="hero-text">
@@ -79,6 +97,21 @@
           <div class="row"><span class="pill ${status[p.status] || ""}">${esc(p.status)}</span><span>${esc(p.title)}</span><span class="where">${esc(p.where)} · ${esc(p.year)}</span></div>`).join("")}
         </div>
       </section>
+
+      ${code.length ? `<section class="panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" data-panel="code" hidden>
+        <p class="lead oss-lead">Code from my research and teaching, free to use and build on. If something here helps you,
+          a <b>★ star</b> on GitHub helps other people find it.</p>
+        <div class="grid" id="ossgrid">${code.map((x, i) => `
+          <article class="card oss" data-repo="${esc(x.repo)}" data-i="${i}" data-area="${esc(x.area)}">
+            <div class="meta"><span>${esc(x.area)}</span><span class="oss-lang"></span></div>
+            <h3><a href="${repoUrl(x.repo)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3>
+            <p>${esc(x.desc)}</p>
+            <div class="oss-repo">${esc(OWNER)}/${esc(x.repo)}<span class="oss-pushed"></span></div>
+            <div class="go-row">${starBtn(x.repo)}<a class="go" href="${repoUrl(x.repo)}" target="_blank" rel="noopener">VIEW CODE ↗</a></div>
+          </article>`).join("")}
+        </div>
+        <p class="note"><a href="https://github.com/${OWNER}?tab=repositories" target="_blank" rel="noopener">All my repositories on GitHub ↗</a></p>
+      </section>` : ""}
 
       <dialog class="story" id="story" aria-label="Research story video">
         <button class="story-x" type="button" aria-label="Close">✕</button>
@@ -161,10 +194,48 @@
           <p>${esc(p.summary)}</p>
           ${projThumb(p.thumb, p)}
           ${p.seeking ? `<div class="proof">Looking for: ${esc(p.seeking)}</div>` : ""}
-          <div class="go-row">${p.link ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">VIEW PROJECT ↗</a>` : ""}
+          <div class="go-row">${starBtn(repoOf(p))}${p.link ? `<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">VIEW PROJECT ↗</a>` : ""}
             <a class="go" href="#tab=join" data-project="${esc(p.title)}">I'M INTERESTED ›</a></div>
         </article>`).join("")}
       </div>`;
+  }
+
+  // the Open source tab: the active projects' repositories, then the openSource list; most stars first once counts load
+  function codeList(d){
+    const seen = new Set(), out = [];
+    const add = (x) => { if (x.repo && !seen.has(x.repo.toLowerCase())) { seen.add(x.repo.toLowerCase()); out.push(x); } };
+    (d.activeProjects || []).forEach((p) => { const r = repoOf(p); if (r) add({ repo: r, title: p.title, area: p.domain, desc: p.summary }); });
+    (d.openSource || []).forEach((o) => add(o));
+    return out;
+  }
+
+  // fill in the star counts, then put the most-starred repositories first in the Open source tab
+  function stars(){
+    if (!main.querySelector(".star")) return;
+    fetch("data/github-stats.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).then((s) => {
+      const repos = (s && s.repos) || {};
+      const get = (name) => repos[name] || repos[Object.keys(repos).find((k) => k.toLowerCase() === String(name).toLowerCase())];
+      main.querySelectorAll(".star[data-repo]").forEach((a) => {
+        const st = get(a.dataset.repo);
+        if (!st || !st.stars) return;                          // no "0": the button alone reads better
+        const b = a.querySelector("b");
+        b.textContent = st.stars >= 1000 ? (st.stars / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(st.stars);
+        b.hidden = false;
+        a.setAttribute("aria-label", `Star ${a.dataset.repo} on GitHub (${st.stars} star${st.stars === 1 ? "" : "s"} so far)`);
+      });
+      const grid = main.querySelector("#ossgrid");
+      if (!grid) return;
+      const cards = [...grid.querySelectorAll(".oss")];
+      cards.forEach((c) => {
+        const st = get(c.dataset.repo);
+        if (!st) return;
+        if (st.language) c.querySelector(".oss-lang").textContent = st.language;
+        if (st.pushed) c.querySelector(".oss-pushed").textContent = " · updated " +
+          new Date(st.pushed + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+      });
+      const n = (c) => (get(c.dataset.repo) || {}).stars || 0;
+      cards.sort((a, b) => n(b) - n(a) || a.dataset.i - b.dataset.i).forEach((c) => grid.appendChild(c));
+    }).catch(() => { /* no counts: the Star buttons still work */ });
   }
 
   function joinForm(d){
@@ -227,9 +298,10 @@
           <div class="meta"><span class="pill gold">${esc(w.tag)}</span></div>
           <h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p>
           ${[].concat(w.video || []).map((v) => videoFig(v, w.title)).join("")}
-          ${w.link || w.example ? `<div class="go-row">
+          ${w.link || w.example || repoOf(w) ? `<div class="go-row">
             ${w.link ? `<a class="go" href="${esc(w.link)}" target="_blank" rel="noopener">OPEN THE WORKSHOP ↗</a>` : ""}
             ${w.example ? `<a class="go" href="${esc(w.example.href)}" target="_blank" rel="noopener">${esc(w.example.label || "SEE AN EXAMPLE")} ↗</a>` : ""}
+            ${starBtn(repoOf(w))}
           </div>` : ""}
         </article>`).join("")}
       </div>` : ""}
@@ -240,7 +312,7 @@
           <div class="meta"><span class="pill gold">${esc(c.tag)}</span></div>
           <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
           ${[].concat(c.video || []).map((v) => videoFig(v, c.title)).join("")}
-          ${c.link ? `<a class="go" href="${esc(c.link)}" target="_blank" rel="noopener">SEE IT LIVE ↗</a>` : ""}
+          ${c.link || repoOf(c) ? `<div class="go-row">${c.link ? `<a class="go" href="${esc(c.link)}" target="_blank" rel="noopener">SEE IT LIVE ↗</a>` : ""}${starBtn(repoOf(c))}</div>` : ""}
         </article>`).join("")}
       </div>
 
@@ -367,7 +439,7 @@
 
     // the address picks the tab: #tab=pubs, or the old section links (#join, #active, #all-pubs ...)
     const h = decodeURIComponent(location.hash.slice(1));
-    const legacy = { join: "join", active: "active", "papers-sec": "pubs", "all-pubs": "pubs", patents: "patents", areas: "active" };
+    const legacy = { join: "join", code: "code", "open-source": "code", active: "active", "papers-sec": "pubs", "all-pubs": "pubs", patents: "patents", areas: "active" };
     const key = h.startsWith("tab=") ? h.slice(4) : legacy[h];
     show("pubs");                                            // a tab is always open
     if (key) show(key, "always");

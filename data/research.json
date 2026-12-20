@@ -1,5 +1,5 @@
 {
-  "_help": "Content of research.html. Edit freely: the page reads this file on load. metrics: the numbers strip. featured: the paper cards, newest first (area must match one of areas; award and link are optional). patents: status is Granted, Published or Filed. profiles: links shown at the bottom; a profile with an empty url is hidden. activeProjects: ongoing work shown under Active research (link: optional project page or repository; seeking: who you are looking for, e.g. Ph.D. students, co-investigators; thumb: optional 16:9 image { src, alt }, or a Research Bytes cover { src, youtube, length } that plays the video; the section is hidden while the list is empty). interestFormUrl: the Google Apps Script web-app URL from tools/Research_Interest_Form.gs; while empty, the Join form opens an email instead.",
+  "_help": "Content of research.html. Edit freely: the page reads this file on load. metrics: the numbers strip. featured: the paper cards, newest first (area must match one of areas; award and link are optional). patents: status is Granted, Published or Filed. profiles: links shown at the bottom; a profile with an empty url is hidden. activeProjects: ongoing work shown under Active research (link: optional project page or repository; seeking: who you are looking for, e.g. Ph.D. students, co-investigators; thumb: optional 16:9 image { src, alt }, or a Research Bytes cover { src, youtube, length } that plays the video; the section is hidden while the list is empty). openSource: repositories listed under the Open source tab, each { repo (the GitHub repository name), title, area, desc }; star counts come from data/github-stats.json, which a daily GitHub Action (tools/github_stats.py) refreshes, and every project or open-source repo gets a Star on GitHub button. interestFormUrl: the Google Apps Script web-app URL from tools/Research_Interest_Form.gs; while empty, the Join form opens an email instead.",
   "intro": "Twelve years of research across visible-light communication, the Internet of Things, AI and healthcare informatics: from a Ph.D. on Li-Fi modulation at NIT Karnataka to post-doctoral work on healthcare IoT at the University of Central Florida.",
   "metrics": [
     {
@@ -142,6 +142,68 @@
       "summary": "A gamified, story-driven IoT workshop: seven missions on ESP8266/ESP32 boards, a custom Arduino library (BeaconAria) and a real-time 3D facilitator dashboard, with an offline USB fallback for classrooms with poor Wi-Fi. With collaborators at NIT Karnataka, the University of Central Florida and the University of Malta.",
       "link": "https://github.com/SanketSalviNITK/LastBeacon_IoT_Platform",
       "thumb": { "src": "assets/last-beacon-3d-view.jpg", "alt": "The Last Beacon participant view: three teams on a 3D planet with the mission status panel" }
+    }
+  ],
+  "openSource": [
+    {
+      "repo": "occ-sim-benchmark",
+      "title": "OCC simulation benchmark",
+      "area": "Li-Fi / VLC",
+      "desc": "An open, physics-grounded benchmark of LED-matrix optical camera communication schemes, with tests and checksummed results so every table can be regenerated."
+    },
+    {
+      "repo": "2DLEDPatternToCameraCommunication",
+      "title": "2D LED pattern to camera communication",
+      "area": "Li-Fi / VLC",
+      "desc": "Sending data without radio: a 2D LED matrix flashes patterns that an ordinary camera decodes."
+    },
+    {
+      "repo": "Beacon_ARIA",
+      "title": "BeaconAria Arduino library",
+      "area": "IoT Education",
+      "desc": "The Arduino library behind The Last Beacon: lets ESP8266 and ESP32 boards sync mission progress and stream sensor data with a short, beginner-friendly API."
+    },
+    {
+      "repo": "IoT_Workshop",
+      "title": "The Last Beacon: IoT masterclass",
+      "area": "IoT Education",
+      "desc": "The gamified, story-driven IoT workshop: participants repair a relay station one hardware experiment at a time."
+    },
+    {
+      "repo": "Hololens_2_Augmented_Treasure_Hunt",
+      "title": "AR Treasure Hunt for HoloLens 2",
+      "area": "AR / VR",
+      "desc": "A native Unity app that brings the ARTHunt platform to HoloLens 2 mixed reality, on the same backend as the web version."
+    },
+    {
+      "repo": "Augmented-Reality-Planetary-Experience",
+      "title": "AR Planetary Experience",
+      "area": "AR / VR",
+      "desc": "Web AR for children: interactive 3D planets of the Solar System in any room, with no app to install."
+    },
+    {
+      "repo": "SBSFormatVRExperience",
+      "title": "SBS-VR educational experience",
+      "area": "AR / VR",
+      "desc": "A browser-based stereoscopic VR lesson in three.js: phone head tracking and gaze selection, no headset app required."
+    },
+    {
+      "repo": "QuestAR-Workshop",
+      "title": "QuestAR workshop",
+      "area": "AR / VR",
+      "desc": "A one-day, four-session course for beginners: build and host your own AR treasure hunt, with starter code and guides."
+    },
+    {
+      "repo": "Blender_MCP_Experiment",
+      "title": "Blender MCP course",
+      "area": "AI / ML",
+      "desc": "A hands-on course on controlling Blender through natural language with Claude Code and the Model Context Protocol, without writing Python."
+    },
+    {
+      "repo": "Appscript_Attendance_System",
+      "title": "Google Sheets attendance app",
+      "area": "Education tools",
+      "desc": "A mobile-friendly Apps Script web app for faculty to take attendance across classes, stored in Google Sheets, with a ready-to-copy template."
     }
   ],
   "interestFormUrl": "https://script.google.com/macros/s/AKfycbwfZGmOab0B4_RQ3ObS1gkKccJaPyCUY-GayVQGWZreusyeazsF80eyUjZOXq0DpA1K/exec",
