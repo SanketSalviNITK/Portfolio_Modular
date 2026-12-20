@@ -308,7 +308,7 @@
 
       <h2>Selected work</h2>
       <div class="grid">${d.cases.map((c) => `
-        <article class="card">
+        <article class="card${c.link ? " linked" : ""}">
           <div class="meta"><span class="pill gold">${esc(c.tag)}</span></div>
           <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
           ${[].concat(c.video || []).map((v) => videoFig(v, c.title)).join("")}
