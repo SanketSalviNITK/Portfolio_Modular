@@ -112,7 +112,7 @@
       "title": "Megh Map: India rainfall map & explainable rainwater harvesting",
       "tag": "Water & climate tech · Live beta",
       "desc": "A web platform that maps normal rainfall for 2,253 Indian talukas and turns it into a rainwater harvesting design for any roof: harvest estimate, groundwater-aware advice, local bylaws and a 3D digital twin, with every figure cited (IMD, CHIRPS, CGWB, BIS IS 15797). In 22 Indian languages. Builds on the 2016 DIY Rainwater Harvesting Advisor.",
-      "link": "https://sanketsalvinitk.github.io/RainWaterHarvesting2.0/",
+      "link": "https://meghmap.onlysanket.in",
       "video": {
         "src": "assets/megh-map-paud-to-mit-wpu.mp4",
         "poster": "assets/megh-map-paud-to-mit-wpu.jpg",
