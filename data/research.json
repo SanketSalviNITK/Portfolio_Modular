@@ -1,5 +1,5 @@
 {
-  "_help": "Content of research.html. Edit freely: the page reads this file on load. metrics: the numbers strip. featured: the paper cards, newest first (area must match one of areas; award and link are optional). patents: status is Granted, Published or Filed. profiles: links shown at the bottom; a profile with an empty url is hidden. activeProjects: ongoing work shown under Active research (link: optional project page or repository; seeking: who you are looking for, e.g. Ph.D. students, co-investigators; thumb: optional 16:9 image { src, alt }, or a Research Bytes cover { src, youtube, length } that plays the video; the section is hidden while the list is empty). openSource: repositories listed under the Open source tab, each { repo (the GitHub repository name), title, area, desc }; star counts come from data/github-stats.json, which a daily GitHub Action (tools/github_stats.py) refreshes, and every project or open-source repo gets a Star on GitHub button. interestFormUrl: the Google Apps Script web-app URL from tools/Research_Interest_Form.gs; while empty, the Join form opens an email instead.",
+  "_help": "Content of research.html. Edit freely: the page reads this file on load. metrics: the numbers strip. featured: the paper cards, newest first (area must match one of areas; award and link are optional). patents: status is Granted, Published or Filed. profiles: links shown at the bottom; a profile with an empty url is hidden. activeProjects: ongoing work shown under Active research (link: optional project page or repository; linkLabel: optional button text instead of VIEW PROJECT; repo: the GitHub repository for the Star button when link is a live site; seeking: who you are looking for, e.g. Ph.D. students, co-investigators; thumb: optional 16:9 image { src, alt }, or a Research Bytes cover { src, youtube, length } that plays the video; the section is hidden while the list is empty). openSource: repositories listed under the Open source tab, each { repo (the GitHub repository name), title, area, desc }; star counts come from data/github-stats.json, which a daily GitHub Action (tools/github_stats.py) refreshes, and every project or open-source repo gets a Star on GitHub button. interestFormUrl: the Google Apps Script web-app URL from tools/Research_Interest_Form.gs; while empty, the Join form opens an email instead.",
   "intro": "Twelve years of research across visible-light communication, the Internet of Things, AI and healthcare informatics: from a Ph.D. on Li-Fi modulation at NIT Karnataka to post-doctoral work on healthcare IoT at the University of Central Florida.",
   "metrics": [
     {
@@ -111,7 +111,9 @@
       "domain": "Computer Vision / Health",
       "status": "Ongoing",
       "summary": "A fitness arcade in the browser, played with your body. A webcam turns jumps, squats, punches and push-ups into game controls, estimates heart rate from the same camera (rPPG) and adapts each game's difficulty to the player's effort. All video stays on the device.",
-      "link": "https://github.com/SanketSalviNITK/Fit_Arcade",
+      "link": "https://fitarcade.onlysanket.in",
+      "linkLabel": "PLAY IT LIVE",
+      "repo": "Fit_Arcade",
       "thumb": { "src": "assets/fit-arcade-workout-summary.jpg", "alt": "FIT-ARCADE workout-complete screen: score, reps, time, calories and heart rate" }
     },
     {
